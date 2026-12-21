@@ -1,133 +1,87 @@
-# ⚡ AI RAG BASED — PDF Knowledge Assistant
+# AI RAG Based – PDF Knowledge Assistant
 
-<p align="center">
-  <strong>Turning documents into intelligent conversations.</strong>
-</p>
+A Retrieval-Augmented Generation (RAG) application that allows users to ask questions about PDF documents and receive context-aware answers using Google Gemini.
 
-<p align="center">
-  A Retrieval-Augmented Generation (RAG) application that allows users to interact with PDF documents and receive context-aware answers using LLMs.
-</p>
+## Overview
 
-<p align="center">
-  ![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python&logoColor=white)
-  ![LangChain](https://img.shields.io/badge/LangChain-RAG-green?style=for-the-badge)
-  ![ChromaDB](https://img.shields.io/badge/VectorDB-ChromaDB-orange?style=for-the-badge)
-  ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red?style=for-the-badge&logo=streamlit&logoColor=white)
-  ![Gemini](https://img.shields.io/badge/LLM-Gemini-blue?style=for-the-badge)
-</p>
+Traditional LLMs generate responses based on their pre-trained knowledge. However, they may not know the specific information contained in private documents.
 
----
+This project addresses that limitation using Retrieval-Augmented Generation (RAG).
 
-## 🧠 Overview
+It extracts text from PDF documents, converts the text into embeddings, stores them in a vector database, and retrieves relevant information when a user asks a question. The retrieved context is then passed to Gemini to generate an answer.
 
-AI RAG BASED is a PDF-powered question-answering system built using Retrieval-Augmented Generation.
+## How It Works
 
-Instead of relying entirely on an LLM's pre-trained knowledge, the application retrieves relevant information from uploaded or configured PDF documents and uses that context to generate meaningful responses.
+1. **PDF Loading:** PyPDFLoader extracts text from PDF documents.
+2. **Text Chunking:** LangChain's RecursiveCharacterTextSplitter divides the extracted text into smaller chunks.
+3. **Embedding Generation:** HuggingFace converts text chunks into numerical vector representations.
+4. **Vector Storage:** ChromaDB stores the embeddings along with their corresponding text.
+5. **Similarity Search:** When a user asks a question, the system retrieves the most relevant chunks.
+6. **Answer Generation:** Google Gemini uses the retrieved context to generate a response.
+7. **User Interface:** Streamlit provides an interactive interface for asking questions and viewing answers.
 
-**The goal:** Make information inside documents searchable, accessible and conversational.
-
-## ✨ Features
-
-- 📄 PDF text extraction
-- ✂️ Intelligent text chunking
-- 🔢 Text-to-vector embedding generation
-- 🗄️ Vector storage using ChromaDB
-- 🔍 Semantic similarity search
-- 🤖 Context-aware responses using Google Gemini
-- 💬 Interactive interface using Streamlit
-
-## 🏗️ Architecture
-
-```text
-             PDF DOCUMENT
-                  |
-                  ▼
-             PyPDFLoader
-                  |
-                  ▼
-            Text Extraction
-                  |
-                  ▼
-             Text Chunking
-                  |
-                  ▼
-          HuggingFace Embeddings
-                  |
-                  ▼
-              ChromaDB
-            (Vector Storage)
-                  |
-                  |
-       USER ENTERS A QUESTION
-                  |
-                  ▼
-          Question Embedding
-                  |
-                  ▼
-          Similarity Search
-                  |
-                  ▼
-        Relevant Context Retrieval
-                  |
-                  ▼
-             Gemini LLM
-                  |
-                  ▼
-          Generated Response
-                  |
-                  ▼
-             Streamlit UI
-```
-
-## ⚙️ Tech Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Core programming language |
-| LangChain | RAG workflow orchestration |
-| PyPDF | PDF text extraction |
-| HuggingFace | Embedding generation |
-| ChromaDB | Vector database |
-| Google Gemini | Language model |
+| Python | Core development |
+| LangChain | RAG pipeline integration |
+| PyPDFLoader | PDF text extraction |
+| HuggingFace | Text embeddings |
+| ChromaDB | Vector storage and retrieval |
+| Google Gemini | Context-aware answer generation |
 | Streamlit | User interface |
 
-## 🚀 Getting Started
+## Project Structure
+
+```text
+AI_RAG_BASED/
+│
+├── app.py
+├── requirements.txt
+├── .env
+├── .env.example
+├── .gitignore
+├── README.md
+│
+├── documents/
+│   └── research.pdf
+│
+└── chroma_db/
+```
+
+Note: `.env`, `venv/`, `documents/`, and `chroma_db/` are excluded from Git where appropriate. The document and database folders may be created locally when running the application.
+
+## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ypri2813-yashu/AI_RAG_BASED.git
-```
-
-### 2. Navigate to the project
-
-```bash
 cd AI_RAG_BASED
 ```
 
-### 3. Create a virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate the environment
-
-**Windows PowerShell:**
+Activate it on Windows:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 5. Install dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure API key
+### 4. Configure the API key
 
-Create a `.env` file in the root directory.
+Create a `.env` file in the project root:
 
 ```env
 GOOGLE_API_KEY=your_gemini_api_key
@@ -135,8 +89,38 @@ GOOGLE_API_KEY=your_gemini_api_key
 
 Get your API key from [Google AI Studio](https://aistudio.google.com/).
 
-### 7. Add your PDF documents
+### 5. Add PDF documents
 
-Place your PDF files inside the `documents/` directory.
+Place the PDF document in the `documents/` folder, following the file path expected by the application.
 
-### 8
+### 6. Run the application
+
+```bash
+streamlit run app.py
+```
+
+## Key Concepts Explored
+
+- Retrieval-Augmented Generation (RAG)
+- Text extraction and chunking
+- Text embeddings and vector representations
+- Semantic similarity search
+- Vector databases
+- Context-based LLM response generation
+- Integration of LLMs with external knowledge sources
+
+## Future Enhancements
+
+- Support for multiple PDF documents.
+- Conversation history.
+- Improved retrieval accuracy.
+- Document source references in generated answers.
+- Support for additional document formats.
+
+## Author
+
+**Yashvanthika G**
+
+Artificial Intelligence and Data Science Student
+
+GitHub: [ypri2813-yashu](https://github.com/ypri2813-yashu)
